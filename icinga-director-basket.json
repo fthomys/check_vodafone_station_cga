@@ -1,0 +1,163 @@
+{
+  "_schema": "director-basket/v1",
+  "metadata": {
+    "generated_at": "2025-10-22T00:30:00Z",
+    "note": "Basket for check_vodafone_station_cga.py Icinga plugin"
+  },
+  "objects": {
+    "Command": {
+      "check_vodafone_station_cga": {
+        "command": "/usr/lib/nagios/plugins/check_vodafone_station_cga.py",
+        "timeout": 60,
+        "arguments": {
+          "-H": {
+            "value": "$address$",
+            "order": 10,
+            "skip_key": false,
+            "set_if": null
+          },
+          "-u": {
+            "value": "$vars.docsis_user$",
+            "order": 20
+          },
+          "-p": {
+            "value": "$vars.docsis_password$",
+            "order": 30
+          },
+          "-t": {
+            "value": "$vars.timeout$",
+            "order": 40,
+            "set_if": "$vars.timeout$"
+          },
+          "--mode": {
+            "value": "$vars.docsis_mode$",
+            "order": 50,
+            "set_if": "$vars.docsis_mode$"
+          },
+          "--perf-mode": {
+            "value": "$vars.perf_mode$",
+            "order": 60,
+            "set_if": "$vars.perf_mode$"
+          },
+          "--require-online": {
+            "value": true,
+            "order": 70,
+            "set_if": "$vars.require_online$"
+          },
+          "--table-view": {
+            "value": true,
+            "order": 80,
+            "set_if": "$vars.table_view$"
+          },
+          "--ds-snr-min-warn": {
+            "value": "$vars.ds_snr_min_warn$",
+            "order": 200,
+            "set_if": "$vars.ds_snr_min_warn$"
+          },
+          "--ds-snr-min-crit": {
+            "value": "$vars.ds_snr_min_crit$",
+            "order": 201,
+            "set_if": "$vars.ds_snr_min_crit$"
+          },
+          "--ds-power-min-warn": {
+            "value": "$vars.ds_power_min_warn$",
+            "order": 210,
+            "set_if": "$vars.ds_power_min_warn$"
+          },
+          "--ds-power-max-warn": {
+            "value": "$vars.ds_power_max_warn$",
+            "order": 211,
+            "set_if": "$vars.ds_power_max_warn$"
+          },
+          "--ds-power-min-crit": {
+            "value": "$vars.ds_power_min_crit$",
+            "order": 212,
+            "set_if": "$vars.ds_power_min_crit$"
+          },
+          "--ds-power-max-crit": {
+            "value": "$vars.ds_power_max_crit$",
+            "order": 213,
+            "set_if": "$vars.ds_power_max_crit$"
+          },
+          "--us-power-max-warn": {
+            "value": "$vars.us_power_max_warn$",
+            "order": 220,
+            "set_if": "$vars.us_power_max_warn$"
+          },
+          "--us-power-max-crit": {
+            "value": "$vars.us_power_max_crit$",
+            "order": 221,
+            "set_if": "$vars.us_power_max_crit$"
+          },
+          "--ofdm-snr-min-warn": {
+            "value": "$vars.ofdm_snr_min_warn$",
+            "order": 230,
+            "set_if": "$vars.ofdm_snr_min_warn$"
+          },
+          "--ofdm-snr-min-crit": {
+            "value": "$vars.ofdm_snr_min_crit$",
+            "order": 231,
+            "set_if": "$vars.ofdm_snr_min_crit$"
+          }
+        }
+      }
+    },
+    "ServiceTemplate": {
+      "tpl-docsis-base": {
+        "check_command": "check_vodafone_station_cga",
+        "check_interval": 60,
+        "retry_interval": 30,
+        "max_check_attempts": 3,
+        "vars": {
+          "docsis_user": "admin",
+          "docsis_mode": "docsis",
+          "perf_mode": "summary",
+          "require_online": true
+        }
+      },
+      "tpl-docsis-mode-docsis": {
+        "import": ["tpl-docsis-base"],
+        "vars": {
+          "docsis_mode": "docsis"
+        }
+      },
+      "tpl-docsis-mode-basic": {
+        "import": ["tpl-docsis-base"],
+        "vars": {
+          "docsis_mode": "basic"
+        }
+      },
+      "tpl-docsis-mode-uptime": {
+        "import": ["tpl-docsis-base"],
+        "vars": {
+          "docsis_mode": "uptime"
+        }
+      },
+      "tpl-docsis-mode-version": {
+        "import": ["tpl-docsis-base"],
+        "vars": {
+          "docsis_mode": "version"
+        }
+      },
+      "tpl-docsis-mode-voice": {
+        "import": ["tpl-docsis-base"],
+        "vars": {
+          "docsis_mode": "voice"
+        }
+      }
+    },
+    "Service": {
+      "svc-docsis": {
+        "import": ["tpl-docsis-mode-docsis"],
+        "assign": [ "host.address" ],
+        "vars": {
+          "table_view": false
+        }
+      }
+    }
+  },
+  "notes": [
+    "Import this basket in Icinga Director. Create a secure field or store vars.docsis_password at host/service level.",
+    "Thresholds are optional and will only be applied if explicitly set via corresponding vars."
+  ]
+}
